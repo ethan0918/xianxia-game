@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: xianxia-game
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/xianxia_game
+    username: game_user
+    password: gamepassword
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+jwt:
+  secret: "abcdefghijklmnopqrstuvwxyz1234567890abcdef"
+  expiration: 86400000
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
