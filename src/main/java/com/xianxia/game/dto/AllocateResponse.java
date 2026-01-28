@@ -20,4 +20,13 @@ public class AllocateResponse {
     private int intelligence;
     private int vitality;
 	
+    // 更新後戰鬥屬性
+    private int attack;
+    private int defense;
+    private int hp;
+    private int mp;
+
+    private double critRate;
+    private double critDamage;
+    private double dodgeRate;
 }

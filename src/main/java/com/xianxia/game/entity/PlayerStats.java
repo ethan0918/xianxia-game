@@ -34,4 +34,16 @@ public class PlayerStats {
     // 可分配點數
     private int availablePoints = 10;
     
+    @OneToOne
+    @JoinColumn(name = "weapon_id")
+    private Item weapon;
+
+    @OneToOne
+    @JoinColumn(name = "armor_id")
+    private Item armor;
+    
+    @OneToOne
+    @JoinColumn(name = "skill_id")
+    private Skill skill;
+    
 }

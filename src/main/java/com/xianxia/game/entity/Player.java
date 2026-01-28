@@ -37,5 +37,8 @@ public class Player {
 
 	@Column(name = "create_time")
 	private LocalDateTime createTime = LocalDateTime.now();
+	
+	private int stamina = 10;        // 目前體力
+	private int maxStamina = 10;     // 最大體力
 
 }

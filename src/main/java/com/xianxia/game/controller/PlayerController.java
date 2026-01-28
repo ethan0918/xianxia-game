@@ -16,9 +16,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.xianxia.game.config.JwtTokenProvider;
 import com.xianxia.game.dto.AllocateResponse;
+import com.xianxia.game.dto.EquipResponse;
 import com.xianxia.game.dto.PlayerDTO;
 import com.xianxia.game.entity.Player;
 import com.xianxia.game.entity.PlayerStats;
+import com.xianxia.game.service.LevelUpService;
 import com.xianxia.game.service.PlayerService;
 import com.xianxia.game.service.PlayerStatsService;
 
@@ -34,6 +36,8 @@ public class PlayerController {
 	private final JwtTokenProvider jwtTokenProvider;
 	
 	private final PlayerStatsService playerStatsService;
+	
+	private final LevelUpService levelUpService;
 
 	// 註冊玩家
 	@PostMapping("/register")
@@ -99,6 +103,32 @@ public class PlayerController {
 	    Player player = playerService.findByUsername(username);
 
 	    return playerStatsService.allocateStat(player.getId(), attribute, points);
+	}
+	
+	@PostMapping("/exp/gain")
+	public PlayerStats gainExp(@RequestParam int amount) {
+
+	    String username = (String) SecurityContextHolder.getContext()
+	            .getAuthentication()
+	            .getPrincipal();
+
+	    Player player = playerService.findByUsername(username);
+
+	    return levelUpService.gainExp(player.getId(), amount);
+	}
+	
+	@PostMapping("/me/equip")
+	public EquipResponse equip(
+	        @RequestParam Long itemId,
+	        @RequestParam String slot // weapon / armor
+	){
+	    String username = (String) SecurityContextHolder.getContext()
+	            .getAuthentication()
+	            .getPrincipal();
+
+	    Player player = playerService.findByUsername(username);
+
+	    return playerStatsService.equipItem(player.getId(), itemId);
 	}
 	
 }
